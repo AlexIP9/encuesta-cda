@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>QA-F-01 Encuesta de satisfacción - CDA La Dorada</title>
+<link rel="icon" href="https://cdaladorada.com/Favicon.svg">
+<style>
+:root{--a:#1F3864;--b:#2E75B6;--o:#FFD700;--g:#4a5568;--r:#C00000}
+*{box-sizing:border-box}
+body{margin:0;background:#eef2f7;color:#1a202c;font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header{background:linear-gradient(135deg,var(--a),var(--b));color:#fff;border-bottom:5px solid var(--o);padding:20px 18px;text-align:center}
+header img{height:64px;background:#fff;border-radius:12px;padding:6px}
+h1{font-size:1.3rem;margin:10px 0 4px}
+header p{margin:6px auto 0;max-width:620px;font-size:.95rem;opacity:.95}
+main{max-width:660px;margin:0 auto;padding:16px 14px 40px}
+fieldset,.t{background:#fff;border:0;border-radius:12px;padding:16px;margin:0 0 14px;box-shadow:0 1px 4px #0002;min-width:0}
+legend{float:left;width:100%;font-weight:600;padding:0;margin-bottom:10px}
+legend+*{clear:both}
+.q{display:block;font-weight:600;margin-bottom:8px}
+.op{display:flex;gap:12px;align-items:center;min-height:48px;padding:8px 12px;border:1px solid #cbd5e0;border-radius:10px;margin-top:8px;cursor:pointer}
+.op:has(input:checked){border-color:var(--b);background:#ebf4fb;box-shadow:inset 0 0 0 1px var(--b)}
+.op input{width:20px;height:20px;accent-color:var(--b);flex:none}
+.tx{width:100%;font:inherit;padding:11px 12px;border:1px solid #a0aec0;border-radius:10px;background:#fff;color:inherit}
+.otro{margin-top:8px}
+textarea.tx{min-height:96px}
+:focus-visible{outline:3px solid var(--o);outline-offset:1px}
+.ay{font-size:.86rem;color:var(--g);margin:0 0 6px}
+.as{color:var(--r)}
+.mal{box-shadow:0 0 0 2px var(--r)}
+.er{color:var(--r);font-size:.9rem;margin:8px 0 0;font-weight:600}
+h2{font-size:1.05rem;color:var(--a);border-bottom:2px solid var(--b);padding-bottom:4px;margin:22px 0 12px}
+button,.bt{display:block;width:100%;font:600 1.1rem inherit;font-family:inherit;padding:15px;border:0;border-radius:12px;background:var(--a);color:#fff;cursor:pointer;text-align:center;text-decoration:none}
+button:disabled{opacity:.6}
+.aviso{background:#fff5f5;border-left:5px solid var(--r)}
+.mu{background:var(--o);color:#1a202c;text-align:center;font-weight:700;padding:8px}
+.tr{position:absolute;left:-9999px}
+[hidden]{display:none!important}
+.cr{text-align:center;font-size:.6rem;color:#a0aec0;margin-top:24px}
+</style>
+</head>
+<body>
+<div class="mu" id="muestra" hidden>MUESTRA: lo que envíe aquí es de prueba y no se guarda</div>
+<header>
+  <img src="data:image/webp;base64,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" alt="CDA La Dorada">
+  <h1>QA-F-01 ENCUESTA DE SATISFACCIÓN DEL CLIENTE V01</h1>
+  <p>¡Ayúdenos a mejorar, participe en nuestra encuesta! Su opinión es muy importante para nosotros y nos permite realizar las mejoras necesarias para brindarle una mejor atención. ¡Solo le tomará un minuto!</p>
+  <p>Según su experiencia como cliente de Diagnosticentro La Dorada, marque la opción que considere más adecuada.</p>
+</header>
+<main>
+  <form id="f" novalidate></form>
+  <div class="t" id="gracias" role="status" tabindex="-1" hidden><h2>¡Muchas gracias por su participación!</h2><p>Diagnosticentro La Dorada.</p></div>
+  <noscript><div class="t"><a class="bt" href="https://docs.google.com/forms/d/e/1FAIpQLSc9hM9LuRESaz1RBH43xEHSHHaKR-1sLmMi2UEOxgkWv0yTBA/viewform">Abrir la encuesta</a></div></noscript>
+  <p class="cr">Desarrollado por: AlexIP9</p>
+</main>
+<script>
+'use strict';
+const RECEPTOR = '__RECEPTOR__';
+const GOOGLE = 'https://docs.google.com/forms/d/e/1FAIpQLSc9hM9LuRESaz1RBH43xEHSHHaKR-1sLmMi2UEOxgkWv0yTBA/viewform';
+const SI = 'Sí, autorizo', NO = 'No, prefiero responder sin mis datos', OTRO = 'Otro';
+const ORIGEN = { s: 'En la sala de espera del CDA', w: 'Con el enlace que me enviaron por WhatsApp', p: 'En la página web del CDA' };
+const SAT = ['MUY SATISFECHO', 'SATISFECHO', 'INSATISFECHO', 'MUY INSATISFECHO'];
+const AYUDA = 'Responsable: Diagnosticentro La Dorada Ltda, NIT 900200811-1, Carrera 2 # 19-81, La Dorada, Caldas. Usamos sus datos para medir la satisfacción y atender su petición, queja, reclamo o apelación. Si no autoriza, igual puede opinar, pero sin sus datos no podremos responderle una petición, queja, reclamo o apelación. Puede conocerlos, actualizarlos, corregirlos, pedir que se eliminen o revocar la autorización en diagnosticentro.ladorada@hotmail.com (Ley 1581 de 2012).';
+// tipo: r opciones, t texto. ob: obligatoria. otro: deja escribir otra respuesta.
+const Q = [
+  { k: 'autoriza', q: '¿Autoriza el tratamiento de sus datos personales?', r: [SI, NO], ob: 1, ay: AYUDA, pol: 1 },
+  { h: 'Sus datos', ay: 'Con estos datos podemos responderle.', d: 1 },
+  { k: 'nombre', q: 'Nombre y apellidos', ob: 1, d: 1, at: 'autocomplete="name" maxlength="120"' },
+  { k: 'telefono', q: 'Teléfono', ob: 1, d: 1, at: 'type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16"' },
+  { k: 'correo', q: 'Correo electrónico', d: 1, at: 'type="email" autocomplete="email" maxlength="120"' },
+  { k: 'ciudad', q: 'Ciudad', d: 1, at: 'autocomplete="address-level2" maxlength="120"' },
+  { k: 'placa', q: 'PLACA', ob: 1, d: 1, ay: 'Ejemplo: ABC12D', at: 'autocapitalize="characters" autocomplete="off" maxlength="9"' },
+  { h: 'Su experiencia en el CDA' },
+  { k: 'fecha', q: 'Fecha en la que realiza la RTM y EC', ob: 1, at: 'type="date" min="2020-01-01"' },
+  { k: 'atencion', q: '¿Cómo califica la calidad de la atención, trato recibido, y respuesta a sus sugerencias y quejas?', r: SAT, ob: 1 },
+  { k: 'resultados', q: '¿Cómo califica la entrega y confiabilidad de resultados, considerando la claridad de la información y la orientación a inquietudes sobre los mismos?', r: SAT, ob: 1 },
+  { k: 'recomienda', q: '¿Cuán probable es que recomiende nuestros servicios a otra persona o empresa?', r: ['MUY PROBABLE', 'PROBABLE', 'IMPROBABLE', 'MUY IMPROBABLE'], ob: 1 },
+  { k: 'porque', q: '¿Por qué recomendarías nuestro servicio?', r: ['Calidad de atención y trato', 'Confiabilidad de resultados', 'Confort y comodidad de instalaciones', 'Tiempo de servicio oportuno', OTRO], ob: 1 },
+  { k: 'genero', q: 'Género', r: ['F', 'M'], ob: 1 },
+  { k: 'edad', q: 'Rango de edad (Años)', r: ['18-24', '25-34', '35-44', '45-54', '55 o más'], ob: 1 },
+  { k: 'mejora', q: 'En tu experiencia con nuestra empresa, ¿qué aspectos mejorarías o modificarías? o ¿alguna observación para tener en cuenta?', area: 1 },
+  { k: 'canal', q: '¿Cómo se enteró o llegó al CDA?', r: ['Ya soy cliente', 'Me llamaron o escribieron del CDA (llamada o WhatsApp)', 'Facebook', 'Instagram', 'TikTok', 'Emisora (radio)', 'Televisión', 'Google o Google Maps', 'Me lo recomendó un amigo o familiar', 'Por un asesor', 'Pasé por el frente y vi el aviso', OTRO], ob: 1 },
+  { k: 'origen', q: '¿Desde dónde responde esta encuesta?', ay: 'Si abrió un código QR o un enlace del CDA, ya viene marcada.', r: [ORIGEN.s, ORIGEN.w, ORIGEN.p] }
+];
+const $ = (s, e = document) => e.querySelector(s);
+const f = $('#f');
+let modo = 'web';
+
+// Código del enlace: indica desde qué cartel o canal se abrió la encuesta.
+let cod = new URLSearchParams(location.search).get('c') || '';
+try { if (cod) sessionStorage.setItem('c', cod); else cod = sessionStorage.getItem('c') || ''; } catch (e) {}
+if (location.search) history.replaceState(null, '', location.pathname);
+cod = /^[a-z0-9]{1,10}$/.test(cod) ? cod : '';
+const google = GOOGLE + (ORIGEN[cod] ? '?usp=pp_url&entry.443022930=' + encodeURIComponent(ORIGEN[cod]) : '');
+
+const as = q => q.ob ? ' <span class="as" aria-hidden="true">*</span>' : '';
+f.innerHTML = Q.map((q, i) => {
+  const d = q.d ? ' data-d hidden' : '';
+  if (q.h) return `<div${d}><h2>${q.h}</h2>${q.ay ? `<p class="ay">${q.ay}</p>` : ''}</div>`;
+  const ay = (q.ay ? `<p class="ay">${q.ay}</p>` : '') + (q.pol ? '<p class="ay"><a href="https://cdaladorada.com/politicas-de-privacidad/" target="_blank" rel="noopener">Política de tratamiento de datos</a></p>' : '');
+  if (q.r) return `<fieldset data-k="${q.k}"${d}><legend>${q.q}${as(q)}</legend><div>${ay}` +
+    q.r.map(o => `<label class="op"><input type="radio" name="${q.k}" value="${o}"${q.ob ? ' required' : ''}><span>${o}</span></label>`).join('') +
+    (q.r.includes(OTRO) ? `<input class="tx otro" data-otro="${q.k}" aria-label="Escriba cuál" placeholder="¿Cuál?" maxlength="120" hidden>` : '') + '</div></fieldset>';
+  return `<div class="t" data-k="${q.k}"${d}><label class="q" for="i${i}">${q.q}${as(q)}</label>${ay}` +
+    (q.area ? `<textarea class="tx" id="i${i}" name="${q.k}" maxlength="1500"></textarea>` : `<input class="tx" id="i${i}" name="${q.k}" ${q.at}${q.ob ? ' aria-required="true"' : ''}>`) + '</div>';
+}).join('') + `<div class="tr" aria-hidden="true"><input name="web2" tabindex="-1" autocomplete="off"></div>
+<div class="t aviso" id="falla" role="alert" hidden><p>No pudimos enviar su respuesta. Revise su conexión e intente de nuevo, o responda en el formulario alterno.</p><a class="bt" href="${google}">Abrir el formulario alterno</a></div>
+<button id="enviar">Enviar</button>`;
+
+const hoy = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+f.fecha.max = hoy;
+if (ORIGEN[cod]) $(`input[name=origen][value="${ORIGEN[cod]}"]`).checked = true;
+
+f.addEventListener('change', e => {
+  const n = e.target.name;
+  if (n === 'autoriza') f.querySelectorAll('[data-d]').forEach(x => x.hidden = e.target.value !== SI);
+  const o = n && $(`[data-otro="${n}"]`);
+  if (o && e.target.type === 'radio') { o.hidden = e.target.value !== OTRO; if (!o.hidden) o.focus(); }
+  limpiar(e.target.closest('[data-k]'));
+});
+function limpiar(c) { if (c) { c.classList.remove('mal'); const e = $('.er', c); if (e) e.remove(); } }
+
+function leer() {
+  const v = {}, mal = [];
+  for (const q of Q) {
+    if (!q.k) continue;
+    let x = (f.elements[q.k].value || '').trim(), m = '';
+    if (q.d && f.autoriza.value !== SI) x = '';
+    else {
+      if (x === OTRO) x = $(`[data-otro="${q.k}"]`).value.trim();
+      if (q.k === 'telefono') x = x.replace(/[\s-]/g, '');
+      if (q.k === 'placa') x = x.toUpperCase().replace(/[^A-Z0-9]/g, '');
+      if (!x && q.ob) m = q.r ? 'Marque una opción.' : 'Este dato es obligatorio.';
+      else if (x) {
+        if (q.k === 'nombre' && x.length < 3) m = 'Escriba su nombre completo.';
+        if (q.k === 'telefono' && !/^[0-9]{7,12}$/.test(x)) m = 'Escriba solo números, sin espacios.';
+        if (q.k === 'correo' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x)) m = 'Revise el correo.';
+        if (q.k === 'placa' && !/^[A-Z0-9]{5,7}$/.test(x)) m = 'Revise la placa.';
+        if (q.k === 'fecha' && (x > hoy || x < '2020-01-01')) m = 'Revise la fecha.';
+      }
+    }
+    const c = $(`[data-k="${q.k}"]`); limpiar(c);
+    if (m) { c.classList.add('mal'); c.insertAdjacentHTML('beforeend', `<p class="er" role="alert">${m}</p>`); mal.push(c); }
+    v[q.k] = x;
+  }
+  if (mal.length) { mal[0].scrollIntoView({ block: 'center' }); const i = $('input,textarea', mal[0]); if (i) i.focus({ preventScroll: true }); return null; }
+  return v;
+}
+
+const id = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, '0')).join('');
+f.addEventListener('submit', async e => {
+  e.preventDefault();
+  const v = leer(); if (!v) return;
+  const b = $('#enviar'); b.disabled = true; b.textContent = 'Enviando…'; $('#falla').hidden = true;
+  const cuerpo = JSON.stringify({ ...v, id, c: cod, web2: f.web2.value, prueba: modo === 'muestra' });
+  let ok = modo === 'muestra' && RECEPTOR.startsWith('__');   // muestra sin receptor: no envía nada
+  for (let n = 0; n < 2 && !ok; n++) {                     // el mismo id evita que un reintento quede doble
+    try {
+      const r = await fetch(RECEPTOR, { method: 'POST', body: cuerpo, signal: AbortSignal.timeout(20000) });
+      ok = (await r.json()).ok === true;
+    } catch (err) {}
+  }
+  if (ok) { f.hidden = true; const g = $('#gracias'); g.hidden = false; g.focus(); scrollTo(0, 0); }
+  else { b.disabled = false; b.textContent = 'Enviar'; $('#falla').hidden = false; $('#falla').scrollIntoView({ block: 'center' }); }
+});
+
+fetch('modo.json', { cache: 'no-store' }).then(r => r.json()).then(m => {
+  modo = m.modo;
+  if (modo === 'google') location.replace(google);
+  if (modo === 'muestra') $('#muestra').hidden = false;
+}).catch(() => {});
+</script>
+</body>
+</html>
