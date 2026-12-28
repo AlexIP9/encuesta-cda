@@ -70,13 +70,13 @@ const Q = [
   { k: 'autoriza', q: '¿Autoriza el tratamiento de sus datos personales?', r: [SI, NO], ob: 1, ay: AYUDA, pol: 1 },
   { h: 'Sus datos', ay: 'Con estos datos podemos responderle.', d: 1 },
   { k: 'nombre', q: 'Nombre y apellidos', d: 1, at: 'autocomplete="name" maxlength="120"' },
-  { k: 'telefono', q: 'Teléfono', d: 1, at: 'type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16"' },
-  { k: 'correo', q: 'Correo electrónico', ob: 1, d: 1, at: 'type="email" autocomplete="email" maxlength="120"' },
-  { k: 'departamento', q: 'Departamento', sel: 1, ob: 1, d: 1 },
-  { k: 'ciudad', q: 'Ciudad o municipio', sel: 1, ob: 1, d: 1 },
-  { k: 'corregimiento', q: 'Corregimiento o vereda', d: 1, at: 'autocomplete="off" maxlength="80"' },
+  { k: 'telefono', q: 'Celular', d: 1, at: 'type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="17"' },
   { h: 'Su experiencia en el CDA' },
   { k: 'placa', q: 'PLACA', ob: 1, ay: 'Con la placa confirmamos el servicio. Ejemplo: ABC12D', at: 'autocapitalize="characters" autocomplete="off" maxlength="9"' },
+  { k: 'correo', q: 'Correo electrónico', ob: 1, at: 'type="email" autocomplete="email" maxlength="120"' },
+  { k: 'departamento', q: 'Departamento', sel: 1, ob: 1 },
+  { k: 'ciudad', q: 'Ciudad o municipio', sel: 1, ob: 1 },
+  { k: 'corregimiento', q: 'Corregimiento o vereda', at: 'autocomplete="off" maxlength="80"' },
   { k: 'fecha', q: 'Fecha en la que realiza la RTM y EC', ob: 1, at: 'type="date" min="2020-01-01"' },
   { k: 'atencion', q: '¿Cómo califica la calidad de la atención, trato recibido, y respuesta a sus sugerencias y quejas?', r: SAT, ob: 1 },
   { k: 'resultados', q: '¿Cómo califica la entrega y confiabilidad de resultados, considerando la claridad de la información y la orientación a inquietudes sobre los mismos?', r: SAT, ob: 1 },
@@ -128,6 +128,14 @@ f.addEventListener('change', e => {
   if (o && e.target.type === 'radio') { o.hidden = e.target.value !== OTRO; if (!o.hidden) o.focus(); }
   limpiar(e.target.closest('[data-k]'));
 });
+// Mientras escribe: placa en mayúscula y sin espacios, nombre sin números, celular solo números, correo sin espacios.
+const FILTRO = { placa: x => x.toUpperCase().replace(/[^A-Z0-9]/g, ''), nombre: x => x.replace(/\d/g, ''), telefono: x => x.replace(/[^\d +]/g, ''), correo: x => x.replace(/\s/g, '') };
+f.addEventListener('input', e => {
+  const g = FILTRO[e.target.name]; if (!g || e.isComposing) return;
+  const x = g(e.target.value); if (x === e.target.value) return;
+  const n = e.target.type === 'email' ? null : g(e.target.value.slice(0, e.target.selectionStart)).length;
+  e.target.value = x; if (n !== null) e.target.setSelectionRange(n, n);
+});
 function limpiar(c) { if (c) { c.classList.remove('mal'); const e = $('.er', c); if (e) e.remove(); } }
 
 function leer() {
@@ -138,14 +146,16 @@ function leer() {
     if (q.d && f.autoriza.value !== SI) x = '';
     else {
       if (x === OTRO) x = $(`[data-otro="${q.k}"]`).value.trim();
-      if (q.k === 'telefono') x = x.replace(/[\s-]/g, '');
+      if (q.k === 'telefono') x = x.replace(/\D/g, '').replace(/^57(?=3\d{9}$)/, '');
+      if (q.k === 'nombre') x = x.replace(/\s+/g, ' ');
+      if (q.k === 'correo') x = x.toLowerCase();
       if (q.k === 'placa') x = x.toUpperCase().replace(/[^A-Z0-9]/g, '');
       if (!x && q.ob) m = q.r ? 'Marque una opción.' : q.sel ? 'Elija una opción de la lista.' : 'Este dato es obligatorio.';
       else if (x) {
-        if (q.k === 'nombre' && x.length < 3) m = 'Escriba su nombre completo.';
-        if (q.k === 'telefono' && !/^[0-9]{7,12}$/.test(x)) m = 'Escriba solo números, sin espacios.';
-        if (q.k === 'correo' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x)) m = 'Revise el correo.';
-        if (q.k === 'placa' && !/^[A-Z0-9]{5,7}$/.test(x)) m = 'Revise la placa.';
+        if (q.k === 'nombre' && !/^[\p{L}\p{M} .'’-]{3,}$/u.test(x)) m = 'Escriba su nombre completo, sin números.';
+        if (q.k === 'telefono' && !/^3\d{9}$/.test(x)) m = 'Revise el celular: son 10 números y empieza por 3.';
+        if (q.k === 'correo' && (!/^[^\s@,;]+@([a-z0-9-]+\.)+[a-z]{2,}$/.test(x) || /\.(con|cmo|comm|cm)$/.test(x))) m = 'Revise el correo. Ejemplo: nombre@gmail.com';
+        if (q.k === 'placa' && !/^(?=.*[A-Z])(?=.*\d)[A-Z0-9]{5,7}$/.test(x)) m = 'Revise la placa. Ejemplo: ABC12D';
         if (q.k === 'fecha' && (x > hoy || x < '2020-01-01')) m = 'Revise la fecha.';
       }
     }
@@ -162,7 +172,7 @@ f.addEventListener('submit', async e => {
   e.preventDefault();
   const v = leer(); if (!v) return;
   const b = $('#enviar'); b.disabled = true; b.textContent = 'Enviando…'; $('#falla').hidden = true;
-  const cuerpo = JSON.stringify({ ...v, v: 2, id, c: cod, web2: f.web2.value, prueba: modo === 'muestra' });
+  const cuerpo = JSON.stringify({ ...v, v: 3, id, c: cod, web2: f.web2.value, prueba: modo === 'muestra' });
   let ok = modo === 'muestra' && RECEPTOR.startsWith('__');   // muestra sin receptor: no envía nada
   for (let n = 0; n < 2 && !ok; n++) {                     // el mismo id evita que un reintento quede doble
     try {
