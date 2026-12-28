@@ -118,6 +118,8 @@ f.fecha.max = hoy;
 const lista = (s, a, t) => { s.innerHTML = `<option value="">${t}</option>` + a.map(o => `<option>${o}</option>`).join(''); s.disabled = !a.length; };
 lista(f.departamento, Object.keys(MUN), 'Elija…');
 lista(f.ciudad, [], 'Primero elija el departamento');
+// «Sí, autorizo» sale marcado (decisión de Alex, 27-dic-2026); el cliente puede cambiarlo.
+f.autoriza.value = SI; f.querySelectorAll('[data-d]').forEach(x => x.hidden = false);
 if (ORIGEN[cod]) $(`input[name=origen][value="${ORIGEN[cod]}"]`).checked = true;
 
 f.addEventListener('change', e => {
